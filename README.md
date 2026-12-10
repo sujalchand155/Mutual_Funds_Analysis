@@ -1,20 +1,108 @@
-📊 Mutual Fund Analytics: Risk, Returns, Cost Efficiency & Investor Decision SupportAn end-to-end quantitative analytics and business intelligence project evaluating 814 active Indian mutual fund schemes across Equity, Debt, Hybrid, Solution Oriented, and Other categories. Built as an independent capstone assessment for Niveshbay, this project transforms raw scheme disclosures into an interactive executive overview and retail investor fund screener.🎯 Business Problem & ObjectivesRetail investors frequently evaluate mutual funds based on isolated 1-year returns or headline star ratings without accounting for underlying volatility, downside risk, recurring expense drag, fund scale (AUM), or minimum SIP entry thresholds.Core Analytical Objectives:Risk-Return Benchmarking: Quantify volatility (SD), benchmark sensitivity (Beta), Sharpe Ratio, Sortino Ratio, and SEBI Riskometer alignment across asset classes.Fee Efficiency Audit: Test whether Equity funds charging higher annual Total Expense Ratios (>1.50%) deliver higher benchmark-relative Alpha.Star Rating & Horizon Persistence: Validate 3-Star vs. 5-Star performance premiums and examine return dispersion from 1-year to 5-year holding horizons.AMC Consistency Ranking: Identify top Asset Management Companies managing at least 10 active schemes to prevent single-fund outlier bias.Retail SIP Accessibility: Shortlist top risk-adjusted Equity and Hybrid schemes accessible via micro-SIPs (Rs. 100 to Rs. 500/month).🛠️ Tech Stack & Architecture[Raw Public Factsheet Data (814 Schemes × 20 Cols)]
-                       │
-                       ▼
-       ┌───────────────────────────────┐
-       │  Python (Pandas, NumPy,       │  ──► Null standardization, schema casting,
-       │  Matplotlib & Seaborn)        │      feature engineering (30 cols) & 14 EDA plots
-       └───────────────────────────────┘
-                       │
-                       ▼
-       ┌───────────────────────────────┐
-       │  PostgreSQL (pgAdmin)         │  ──► 18 structured business queries (CTEs,
-       │  Table: mutual_funds          │      window functions, percentile benchmarks)
-       └───────────────────────────────┘
-                       │
-                       ▼
-       ┌───────────────────────────────┐
-       │  Microsoft Power BI Desktop   │  ──► 8 DAX measures & 2-page interactive
-       │  (.pbix + 300-DPI PDF Report) │      Market Overview + Retail Fund Screener
-       └───────────────────────────────┘
-📈 Headline Portfolio KPIs (814 Schemes)MetricPortfolio ValueCategory HighlightsTotal Active Schemes814Equity: 308 | Debt: 282 | Hybrid: 116 | Other/Solution: 108Average / Median 3Y Return18.53% / 18.50%Equity Avg: 29.74% | Hybrid Avg: 15.27% | Debt Avg: 6.23%Average Sharpe Ratio1.20Equity Avg: 1.46 | Hybrid Avg: 1.31 | Debt Avg: 0.89Average Sortino Ratio2.65Equity Avg: 3.11 | Hybrid Avg: 2.78 | Debt Avg: 2.14Average Volatility (SD)10.27%Equity Avg: 16.96% | Hybrid Avg: 7.49% | Debt Avg: 2.09%Average Expense Ratio0.71%Low-cost Equity (<0.75% TER) averages 0.58%Positive Alpha Share77.0%79.8% hit rate in Low-Expense Equity vs. 72.5% in High-Expense💡 Key Empirical FindingsThe Cost Efficiency Paradox (Q9): Higher annual fees do not generate higher Equity Alpha. Low-expense Equity schemes (<0.75% TER, n=85) achieved the highest average Alpha (3.75%), highest 3-year return (31.30%), and highest positive Alpha hit rate (79.8%), outperforming High-expense funds (>1.50% TER, 3.37% Alpha, 72.5% positive Alpha).AMC Risk-Adjusted Leadership (Q12): Among AMCs managing $\ge 10$ active schemes, Quant Mutual Fund leads with a 2.07 Average Sharpe Ratio and 14.39% Average Alpha (100% positive Alpha share), followed by ICICI Prudential (1.45 Sharpe), Sundaram (1.37), HDFC (1.36), and SBI (1.36).Time Compresses Equity Risk (Q6 & Q8): While 1-year Equity returns span -19.7% to +24.3% (7.3% IQR spread), holding Equity for 5 years turns the minimum return positive (+4.3%, median 11.9%) and cuts the IQR spread in half (3.5%).5-Star Rating Premium (Q13 & Q14): 5-Star Equity schemes outperform 3-Star peers by +7.44 percentage points in 3-year CAGR (36.43% vs. 28.99%) and +5.05 percentage points in Alpha (7.90% vs. 2.85%) while charging lower average fees (0.77% vs. 1.00%).Micro-SIP Retail Accessibility (Q11 & Q18): 77.4% (103 of 133) of top-Sharpe SIP-enabled Equity schemes accept minimum monthly SIPs of Rs. 500 or less, with Rs. 100 SIP schemes leading all bands at 21.95% median 3-year return and 1.43 median Sharpe.Automated Risk-Label Anomaly Detection (Q17): SQL auditing flagged 4 schemes tagged under SEBI Risk Level 2 (Low to Moderate) carrying SD > 5.0%—including Sundaram Emerging Small Cap Series III (19.13% SD)—demonstrating why automated data validation is vital before retail screening.🖥️ Power BI Dashboard PreviewPage 1: Indian Mutual Funds Performance & Risk OverviewExecutive macro view featuring 3 global slicers (Category, Risk Level, Fund Size AUM), 5 headline KPI cards, Risk-Reward Scatter Plot, Top 10 AMCs Horizontal Bar Chart, Expense Tier vs. Alpha Column Chart, and 100% Stacked SEBI Riskometer Distribution.Page 2: Retail Investor Fund Screener & Actionable ShortlistInteractive decision-support screener with 5 dropdown slicers (Category, Risk Label, Minimum SIP, Expense Tier, Sub Category), 5 dynamic KPI cards, and a 14-column sortable shortlist table ranked by Sharpe Ratio with conditional color formatting on 3Y (%), Sharpe, and Alpha (%).
+# 📊 Mutual Fund Analytics: Risk, Returns, Cost Efficiency & Investor Decision Support
+
+An end-to-end data analytics and business intelligence project analyzing **814 Indian mutual fund schemes** across Equity, Debt, Hybrid, Solution Oriented, and Other categories.
+
+Developed as an independent capstone assessment for **Niveshbay**, this project uses Python, PostgreSQL, and Power BI to transform raw mutual fund data into actionable insights and an interactive retail investor fund screener.
+
+---
+
+## 🎯 1. Business Problem
+
+Retail investors often evaluate mutual funds using isolated performance indicators, such as recent returns or star ratings. However, these metrics alone do not provide a complete picture of a fund's performance.
+
+Investment decisions also require consideration of:
+
+- Risk and return trade-offs.
+- Volatility and downside-risk measures.
+- Expense ratios and cost efficiency.
+- Fund size and historical performance.
+- Consistency across investment horizons.
+- Minimum SIP requirements and affordability.
+
+**Project Objective:**  
+To evaluate mutual funds across risk, returns, cost efficiency, and accessibility, helping investors compare schemes using multiple performance indicators rather than relying on a single metric.
+
+### Key Analytical Objectives
+
+1. **Risk-Return Analysis:** Evaluate volatility, Beta, Sharpe Ratio, Sortino Ratio, and risk classifications across fund categories.
+2. **Cost Efficiency:** Investigate whether higher expense ratios translate into better benchmark-relative Alpha.
+3. **Rating & Performance Analysis:** Compare 3-Star and 5-Star schemes and examine return distributions across investment horizons.
+4. **AMC Performance:** Identify AMCs with relatively strong risk-adjusted performance, considering only those managing at least 10 schemes.
+5. **Retail Accessibility:** Identify risk-adjusted performing Equity and Hybrid schemes with minimum SIP requirements of ₹100–₹500.
+
+---
+
+## 🛠️ 2. Technology Stack
+
+| Tool | Purpose |
+|---|---|
+| Python | Data cleaning, preprocessing, feature engineering, and EDA |
+| Pandas & NumPy | Data manipulation and numerical analysis |
+| Matplotlib & Seaborn | Exploratory data visualizations |
+| PostgreSQL | Structured data storage and business analysis |
+| SQL | CTEs, window functions, aggregations, and percentile analysis |
+| Power BI | Interactive dashboards and investor-focused fund screening |
+
+### Project Workflow
+
+```text
+Raw Mutual Fund Dataset
+       │
+       ▼
+Python – Data Preparation & EDA
+       │
+       ├── Missing-value treatment
+       ├── Data type standardization
+       ├── Duplicate and consistency checks
+       ├── Feature engineering
+       └── Exploratory visualizations
+       │
+       ▼
+PostgreSQL – Analytical Queries
+       │
+       ├── Business question analysis
+       ├── Category-wise benchmarking
+       ├── Risk-return comparisons
+       ├── AMC performance ranking
+       └── Cost and SIP accessibility analysis
+       │
+       ▼
+Power BI – Interactive Dashboard
+       │
+       ├── Market Overview
+       └── Retail Investor Fund Screener
+       │
+       ▼
+Actionable Findings & Recommendations
+```
+
+---
+
+## 📂 3. Dataset Overview
+
+| Attribute | Details |
+|---|---|
+| Dataset | Indian Mutual Fund Schemes |
+| Total Records | 814 |
+| Original Features | 20 |
+| Fund Categories | 5 |
+| Data Type | Structured financial data |
+
+### Key Dataset Attributes
+
+- **Fund Information:** Scheme Name, AMC Name, Fund Manager, Category, Sub-category.
+- **Investment Requirements:** Minimum SIP, Minimum Lumpsum.
+- **Cost & Scale:** Expense Ratio, Fund Size (AUM), Fund Age.
+- **Risk Metrics:** Standard Deviation, Beta, Sharpe Ratio, Sortino Ratio.
+- **Performance Metrics:** Alpha, 1-Year Returns, 3-Year Returns, 5-Year Returns.
+- **Classification:** Risk Level and Star Rating.
+
+### Data Preparation
+
+The raw dataset was processed using Python before analytical queries were performed.
+
+Key preparation activities included:
+
+- Standardizing missing values and data types.
+- Investigating zero and null values.
+- Checking repeated scheme names and potential duplicates.
